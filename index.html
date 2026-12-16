@@ -11,7 +11,7 @@
 <meta property="og:description" content="Quattro progetti, quattro demo da provare direttamente nella pagina.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -27,6 +27,7 @@
 </nav>
 
 <main id="main">
+  <canvas id="back" aria-hidden="true"></canvas>
   <canvas id="glass" aria-hidden="true"></canvas>
 
   <!-- ───────── Apertura ───────── -->
@@ -63,11 +64,20 @@
       <div class="pitch">
         <p class="claim">La tessera fedeltà che il cliente non può perdere.</p>
         <p>Bar, barbieri e negozi di quartiere regalano ancora la decima su un cartoncino: si perde, si falsifica e non dice niente a chi lo ha stampato. Decima la porta nel telefono. Il cliente inquadra un QR e la tessera è pronta, senza app e senza registrazione.</p>
+        <p>In cassa basta inquadrare il codice: il timbro compare subito sul telefono del cliente e, al decimo, la tessera diventa d'oro. Il negoziante ha un pannello suo per creare promozioni, seguire i timbri in tempo reale e scrivere a chi ha una tessera.</p>
+      </div>
+      <div class="shots row" role="group" aria-label="Schermate di Decima" tabindex="0">
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: La tessera"><img src="img/decima-tessera.webp" width="700" height="1515" alt="Tessera digitale del Bar Centrale con sette timbri su dieci e codice QR" loading="lazy" decoding="async"></button><figcaption><b>La tessera</b> Timbri, scadenza e il codice da mostrare in cassa.</figcaption></figure>
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Tutte insieme"><img src="img/decima-raccolta.webp" width="700" height="1515" alt="Elenco delle tessere salvate sul telefono" loading="lazy" decoding="async"></button><figcaption><b>Tutte insieme</b> Ogni promozione ha la sua tessera e il suo colore.</figcaption></figure>
+        <figure class="shot" style="--a:1800/1367;--g:1.317"><button class="frame" data-zoom aria-label="Ingrandisci: Il pannello del negoziante"><img src="img/decima-messaggi.webp" width="1800" height="1367" alt="Pannello del negoziante con un messaggio pronto da inviare ai clienti" loading="lazy" decoding="async"></button><figcaption><b>Il pannello del negoziante</b> Scrive un messaggio, vede come arriverà e a quanti telefoni.</figcaption></figure>
       </div>
       <ul class="points">
         <li><h3>Uno screenshot non vale nulla</h3><p>Il codice per la cassa cambia ogni 30 secondi, è firmato tessera per tessera e dopo un timbro è già bruciato.</p></li>
         <li><h3>Il negozio non paga canoni</h3><p>Gira sull'account Cloudflare del negoziante, nel piano gratuito: un bar da 200 timbri al giorno ne usa circa il 12%.</p></li>
         <li><h3>I clienti tornano</h3><p>Un avviso a chi manca da 14 giorni, uno prima della scadenza, e i messaggi che il negoziante scrive dal suo pannello.</p></li>
+        <li><h3>Un premio si riscatta una volta sola</h3><p>Doppi invii, richieste contemporanee e codici già usati vengono riconosciuti e fermati dal server.</p></li>
+        <li><h3>Anche in Google Wallet</h3><p>La tessera si può salvare nel portafoglio del telefono e si aggiorna a ogni timbro.</p></li>
+        <li><h3>Ogni negozio è indipendente</h3><p>Una installazione per esercente, con il suo logo, i suoi colori e i dati sul suo account.</p></li>
       </ul>
       <div class="meta">
         <p><b>Stato</b> Prototipo completo e online, 126 test automatici. Manca il pass Apple Wallet.</p>
@@ -93,11 +103,22 @@
       <div class="pitch">
         <p class="claim">«Cosa mi metto?» ha finalmente una risposta.</p>
         <p>Fotografi un vestito, lo tocchi, e lo Studio lo ritaglia direttamente sul telefono. Da lì componi i look, li metti in calendario con il meteo del giorno e prepari la valigia senza dimenticare le scarpe.</p>
+        <p>Con il tempo l'armadio comincia a raccontarti qualcosa: cosa metti davvero, quanto ti è costato ogni utilizzo e quali capi hai dimenticato in fondo a un cassetto.</p>
+      </div>
+      <div class="shots row" role="group" aria-label="Schermate di My Daily Closet" tabindex="0">
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Oggi"><img src="img/closet-oggi.webp" width="700" height="1515" alt="Schermata Oggi con calendario e look composto da maglione, pantaloni, stivali e borsa" loading="lazy" decoding="async"></button><figcaption><b>Oggi</b> Il look del giorno, la settimana e il prossimo viaggio.</figcaption></figure>
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Armadio"><img src="img/closet-armadio.webp" width="700" height="1515" alt="Armadio con i capi ritagliati e i filtri per categoria" loading="lazy" decoding="async"></button><figcaption><b>Armadio</b> I capi ritagliati, da filtrare per categoria, colore e stagione.</figcaption></figure>
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Valigia"><img src="img/closet-valigia.webp" width="700" height="1515" alt="Lista della valigia per un weekend in montagna" loading="lazy" decoding="async"></button><figcaption><b>Valigia</b> Cosa portare, spuntato man mano che entra in borsa.</figcaption></figure>
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Statistiche"><img src="img/closet-statistiche.webp" width="700" height="1515" alt="Statistiche con il costo per utilizzo di ogni capo" loading="lazy" decoding="async"></button><figcaption><b>Statistiche</b> Il costo per utilizzo: 69 € messi sette volte fanno 9,86 €.</figcaption></figure>
+        <figure class="shot live" style="--a:700/1515;--g:.462"><button class="frame" data-live="https://marcogallucci00-alt.github.io/my-daily-closet/" data-name="My Daily Closet"><span class="live-dot" aria-hidden="true"></span><b>Avvia l'app vera</b><span>Si apre qui, senza installare niente.</span></button><figcaption><b>Dal vivo</b> Parte vuota. Quello che aggiungi resta nel tuo browser.</figcaption></figure>
       </div>
       <ul class="points">
         <li><h3>Le foto restano tue</h3><p>Il ritaglio lavora sul dispositivo: SlimSAM sul web, con WebGPU quando c'è. Nessuna foto va su un server per essere elaborata.</p></li>
         <li><h3>Sincronizza senza account</h3><p>Un codice di 26 caratteri collega i dispositivi. I dati partono già cifrati in AES-256 e il server vede solo blocchi illeggibili.</p></li>
         <li><h3>Una base di codice, tre piattaforme</h3><p>JavaScript senza framework per il web, Capacitor per iOS e Android, dove il ritaglio passa ad Apple Vision e ML Kit.</p></li>
+        <li><h3>Compone lui il look</h3><p>«Sorprendimi» pesca dall'armadio e lascia fuori quello che è a lavare.</p></li>
+        <li><h3>La valigia si riempie da sola</h3><p>Dai un viaggio e le sue date, e l'app propone i capi. Tu correggi e spunti.</p></li>
+        <li><h3>Funziona senza rete</h3><p>Capi, look e viaggi sono salvati sul dispositivo, con un backup quando lo vuoi.</p></li>
       </ul>
       <div class="meta">
         <p><b>Stato</b> Online come web app. Versioni per gli store in preparazione.</p>
@@ -149,11 +170,20 @@
       <div class="pitch">
         <p class="claim">Un ERP su misura del cliente, senza scrivere una riga di CSS.</p>
         <p>Personalizzare PowerB significava modificare a mano fogli di stile e script. Con lo Studio clicchi un elemento nell'anteprima, lo cambi, controlli cosa è stato scritto e scarichi la cartella pronta da installare.</p>
+        <p>Si parte dal logo: lo Studio ne ricava il colore principale e lo applica a tasti, schede e linguette. Poi si passa da una schermata all'altra del gestionale, con dati dimostrativi, e si sistema quello che serve al singolo cliente.</p>
+      </div>
+      <div class="shots trio" role="group" aria-label="Schermate di PowerB Custom Studio" tabindex="0">
+        <figure class="shot" style="--a:2200/1192;--g:1.846"><button class="frame" data-zoom aria-label="Ingrandisci: Clic e modifica"><img src="img/powerb-modifica.webp" width="2200" height="1192" alt="Un tasto selezionato nell'anteprima, con le opzioni per modificarlo a destra" loading="lazy" decoding="async"></button><figcaption><b>Clic e modifica</b> Scegli un tasto nell'anteprima e decidi se cambiare solo quello o tutti gli uguali.</figcaption></figure>
+        <figure class="shot" style="--a:2000/1083;--g:1.847"><button class="frame" data-zoom aria-label="Ingrandisci: Guida in undici passi"><img src="img/powerb-guida.webp" width="2000" height="1083" alt="Primo passo della guida con logo e colore principale" loading="lazy" decoding="async"></button><figcaption><b>Guida in undici passi</b> Logo e colore per primi: il resto dell'interfaccia li segue.</figcaption></figure>
+        <figure class="shot" style="--a:2000/1083;--g:1.847"><button class="frame" data-zoom aria-label="Ingrandisci: Un file per dispositivo"><img src="img/powerb-dispositivi.webp" width="2000" height="1083" alt="Elenco dei dispositivi con le impostazioni salvate per ognuno" loading="lazy" decoding="async"></button><figcaption><b>Un file per dispositivo</b> Smartphone, tablet e PDA tengono solo le loro eccezioni.</figcaption></figure>
       </div>
       <ul class="points">
         <li><h3>Clicchi, non cerchi</h3><p>Il selettore lo calcola lo strumento: solo quell'elemento, tutti quelli uguali, oppure un'intera colonna.</p></li>
         <li><h3>130 impostazioni spiegate</h3><p>Ognuna dice cosa cambia, quando usarla e a cosa stare attenti. Una guida in undici passi porta dal logo alla consegna.</p></li>
         <li><h3>Scrive solo le differenze</h3><p>Tocca solo il valore che cambi e lascia intatti commenti e codice del cliente. Per ogni dispositivo salva soltanto ciò che è diverso.</p></li>
+        <li><h3>Controlla prima di consegnare</h3><p>All'esportazione elenca gli errori che bloccherebbero il caricamento e le cose da verificare.</p></li>
+        <li><h3>Riapre le custom esistenti</h3><p>Trascini la cartella di un cliente già attivo e riparti da lì, senza perdere il lavoro fatto.</p></li>
+        <li><h3>I file restano nel browser</h3><p>Nessun caricamento su server: si lavora in locale e si scarica uno zip.</p></li>
       </ul>
       <div class="meta">
         <p><b>Stato</b> Strumento interno per chi installa PowerB R10. Il codice è privato.</p>
@@ -192,11 +222,22 @@
       <div class="pitch">
         <p class="claim">Il viaggio in auto, senza il foglio di calcolo.</p>
         <p>Metti le tappe giorno per giorno, le vedi su mappa e sai subito quanto guidi e quanto spendi con la tua auto. Poi lo installi sul telefono e funziona anche dove non c'è campo.</p>
+        <p>Ogni tratta mostra chilometri, tempo e costo. Ogni giorno ha il suo colore e il meteo delle sue tappe. Alla fine c'è un riepilogo da stampare o da mandare a chi viaggia con te.</p>
+      </div>
+      <div class="shots row" role="group" aria-label="Schermate di RoadTrip Planner" tabindex="0">
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Pianifica"><img src="img/road-giorno.webp" width="700" height="1515" alt="Giorno 2 del viaggio con tre tappe, orari, meteo e costi" loading="lazy" decoding="async"></button><figcaption><b>Pianifica</b> Le tappe del giorno, con orari, meteo e costo di ogni tratta.</figcaption></figure>
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Mappa"><img src="img/road-mappa.webp" width="700" height="1515" alt="Mappa con il percorso del terzo giorno" loading="lazy" decoding="async"></button><figcaption><b>Mappa</b> Il percorso su strada, filtrabile giorno per giorno.</figcaption></figure>
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Riepilogo"><img src="img/road-riepilogo.webp" width="700" height="1515" alt="Riepilogo con 746 chilometri, 10 ore e 27 minuti di guida e 77,04 euro" loading="lazy" decoding="async"></button><figcaption><b>Riepilogo</b> 746 km in tre giorni e la quota di ogni passeggero.</figcaption></figure>
+        <figure class="shot" style="--a:700/1515;--g:0.462"><button class="frame" data-zoom aria-label="Ingrandisci: Costi per giorno"><img src="img/road-costi.webp" width="700" height="1515" alt="Costi divisi per giorno e itinerario completo" loading="lazy" decoding="async"></button><figcaption><b>Costi per giorno</b> Dove vanno i soldi, e l'itinerario completo.</figcaption></figure>
+        <figure class="shot live" style="--a:700/1515;--g:.462"><button class="frame" data-live="https://marcogallucci00-alt.github.io/Roadtrip-planner/" data-name="RoadTrip Planner"><span class="live-dot" aria-hidden="true"></span><b>Avvia l'app vera</b><span>Si apre qui, senza installare niente.</span></button><figcaption><b>Dal vivo</b> Crea un viaggio e prova. I dati restano nel tuo browser.</figcaption></figure>
       </div>
       <ul class="points">
         <li><h3>Se un servizio cade, il viaggio no</h3><p>Il percorso passa da OpenRouteService a OSRM, e infine a una stima in linea d'aria. L'app ti dice sempre quale stai guardando.</p></li>
         <li><h3>I conti sulla tua auto</h3><p>Circa 140 modelli con i consumi già pronti, pedaggi separati dal carburante e la quota di ogni passeggero.</p></li>
         <li><h3>Niente account</h3><p>Viaggi, tappe e veicoli restano sul dispositivo e si salvano a ogni modifica. Li esporti quando vuoi.</p></li>
+        <li><h3>Ti dice quando fermarti</h3><p>Oltre le due ore di guida suggerisce una pausa, con il nome di un posto a metà strada.</p></li>
+        <li><h3>L'ordine lo trova lui</h3><p>Un tocco riordina le tappe del giorno per fare meno strada, partendo dalla prima.</p></li>
+        <li><h3>Con o senza pedaggio</h3><p>Lo scegli tratta per tratta. Con una chiave OpenRouteService il percorso viene ricalcolato davvero.</p></li>
       </ul>
       <div class="meta">
         <p><b>Stato</b> Online e installabile come app.</p>
@@ -215,6 +256,7 @@
         <p class="claim">Sto tra chi usa il software e chi lo scrive.</p>
         <p>Dal 2022 sono consulente applicativo e sviluppatore in Sisthema, gruppo Var Group, a Milano. Porto gli ERP dentro aziende di settori diversi, ho riprogettato interfacce di gestione e negli ultimi due anni ho seguito la rete di rivenditori in Spagna, tra progetti e formazione.</p>
         <p>Scrivo in RPG, SQL, JavaScript, Java e PHP. Disegno in Figma. Parlo italiano, inglese e spagnolo.</p>
+        <p>Le schermate di questa pagina vengono dalle app vere, riempite con dati di esempio.</p>
       </div>
       <div class="panel contact" data-panel data-radius="34" data-tint="pearl">
         <p>Scrivimi due righe su cosa ti serve.</p>
@@ -224,6 +266,7 @@
     </div>
   </section>
 </main>
-<script type="module" src="js/main.js"></script>
+<dialog class="viewer" id="viewer" aria-label="Schermata ingrandita"><button class="viewer-x" aria-label="Chiudi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><div class="viewer-in"></div></dialog>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

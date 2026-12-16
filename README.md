@@ -10,13 +10,17 @@ HTML, CSS e JavaScript senza framework e senza build. Nessun tracciamento, nessu
 |---|---|
 | `index.html` | testi e struttura |
 | `css/style.css` | stile e adattamento agli schermi |
-| `js/glass.js` | il vetro liquido in WebGL2: sfondo, titoli, pannelli, gocce |
-| `js/main.js` | avvio e barra di navigazione |
+| `js/glass.js` | il vetro liquido in WebGL2: sfondo, pannelli, gocce |
+| `js/main.js` | avvio, barra di navigazione, visore delle schermate |
 | `js/decima.js`, `closet.js`, `powerb.js`, `roadtrip.js` | una demo per progetto |
 
 I pannelli con `data-panel` diventano vetro da soli: `data-radius` è il raggio, `data-tint` il colore (elenco in `glass.js`). `data-pal` sceglie i colori di sfondo della sezione.
 
 Senza WebGL2 il sito usa sfocature CSS. Con «riduci movimento» attivo lo sfondo resta fermo.
+
+I titoli sono testo vero tra due canvas: sfondo sotto, vetro sopra. Le schermate sono in `img/`, con dati di esempio.
+
+Quando cambi css o js, aumenta `?v=` in `index.html` e in `js/main.js`.
 
 ## Provarlo in locale
 
