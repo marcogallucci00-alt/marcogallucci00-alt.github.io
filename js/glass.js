@@ -1,4 +1,4 @@
-// Il vetro liquido della pagina: un solo canvas WebGL2 disegna sfondo, titoli e vetro.
+// Il vetro liquido della pagina, a strati: sfondo (canvas), titoli (testo vero, sempre nitido), vetro (canvas trasparente).
 // I pannelli HTML dicono solo dove sono: la forma di vetro li segue.
 
 export const PALETTES = { // base, tre macchie di colore, inchiostro
@@ -28,17 +28,15 @@ uniform sampler2D uT0, uT1; uniform vec4 uR0, uR1; uniform vec2 uAmp;
 uniform vec4 uBox[3]; uniform float uRad[3];
 uniform vec4 uTint[3], uTintB[3]; uniform vec3 uWave[3];
 uniform vec4 uDrop[3]; uniform vec2 uVel[3];
-uniform vec2 uLight;
+uniform vec2 uLight; uniform float uBack;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 float smin(float a, float b, float k){ float h = max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
 
 float titleA(sampler2D t, vec4 r, float amp, vec2 p, float lod){
-  // all'ingresso il titolo si condensa da una superficie mossa
-  p += amp*vec2(sin(p.y*.021+uT*1.3)+sin(p.y*.057), cos(p.x*.017-uT)+sin(p.x*.043))*42.;
   vec2 uv = (p-r.xy)/r.zw;
   vec2 i = step(vec2(0.),uv)*step(uv,vec2(1.));
-  return textureLod(t, uv, lod+amp*5.).a*i.x*i.y*(1.-amp*.85);
+  return textureLod(t, uv, lod).a*i.x*i.y*(1.-amp);
 }
 vec3 scene(vec2 p, float lod){
   float w = uRes.y*.1;
@@ -70,7 +68,9 @@ float sdf(vec2 p){ vec2 s = parts(p); return smin(s.x,s.y,56.); }
 
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uRes.y*uS-gl_FragCoord.y)/uS;
+  if(uBack > .5){ o = vec4(scene(p,0.)+(hash(p+fract(uT))-.5)/160.,1.); return; }
   vec2 s = parts(p); float d = smin(s.x,s.y,56.);
+  if(d > 260.){ o = vec4(0.); return; }
   vec3 col = vec3(0.);
   float aa = .8/uS;
   if(d < aa){
@@ -115,19 +115,18 @@ void main(){
     }
   }
   if(d > -aa){
-    vec3 bg = scene(p,0.);
+    // fuori dal vetro: solo ombra e luce, sopra i titoli
     float sh = sdf(p-vec2(0.,16.));
-    bg *= 1.-.2*exp(-max(sh,0.)/26.);
+    float dark = .2*exp(-max(sh,0.)/26.);
     vec2 L = normalize(p-uLight+vec2(.01));
-    bg += .1*exp(-max(sdf(p-L*22.),0.)/9.)*smoothstep(0.,30.,d);
-    col = d < aa ? mix(col,bg,smoothstep(-aa,aa,d)) : bg;
-  }
-  col += (hash(p+fract(uT))-.5)/160.;
-  o = vec4(col,1.);
+    float lit = .1*exp(-max(sdf(p-L*22.),0.)/9.)*smoothstep(0.,30.,d);
+    o = mix(vec4(col,1.), vec4(vec3(lit),dark), smoothstep(-aa,aa,d));
+  } else o = vec4(col,1.);
+  o.rgb += (hash(p+fract(uT))-.5)/160.*o.a;
 }`;
 
-export function createGlass(canvas, reduced) {
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+function context(canvas, alpha) {
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) return null;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   const pr = gl.createProgram();
@@ -141,11 +140,19 @@ export function createGlass(canvas, reduced) {
   gl.bindAttribLocation(pr, 0, 'a'); const loc = gl.getAttribLocation(pr, 'a');
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = new Proxy({}, { get: (c, n) => c[n] ?? (c[n] = gl.getUniformLocation(pr, n)) });
+  return { gl, u };
+}
+
+export function createGlass(canvas, back, reduced) {
+  const top = context(canvas, true), low = top && context(back, false);
+  if (!low) return null;
+  const { gl, u } = top, { gl: bg, u: ub } = low;
+  bg.uniform1f(ub.uBack, 1); bg.uniform1i(ub.uT0, 0); bg.uniform1i(ub.uT1, 1); bg.uniform2f(ub.uAmp, 1, 1);
   gl.uniform1i(u.uT0, 0); gl.uniform1i(u.uT1, 1);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 
-  const OVER = 140; // margine oltre lo schermo: durante lo scorrimento il vetro resta incollato al contenuto
-  const titles = [...document.querySelectorAll('[data-title]')].map(el => ({ el, tex: gl.createTexture() }));
+  const SB = .5, OVER = 140; // margine oltre lo schermo: durante lo scorrimento il vetro resta incollato al contenuto
+  const titles = [...document.querySelectorAll('[data-title]')].map(el => ({ el, tex: gl.createTexture(), shift: 0 }));
   const secs = [...document.querySelectorAll('[data-pal]')].map(el => ({ el, pal: palette(el.dataset.pal) }));
   const panels = [...document.querySelectorAll('[data-panel]')].map(el => ({
     el, rad: +el.dataset.radius, a: tint(el.dataset.tint), b: tint(el.dataset.tint), wave: [0, 0, 0], goal: 0,
@@ -178,11 +185,12 @@ export function createGlass(canvas, reduced) {
   }
   function resize() {
     W = document.documentElement.clientWidth; H = innerHeight + OVER * 2;
-    const area = W * H, dpr = Math.min(devicePixelRatio || 1, 1.75);
-    S = Math.min(dpr, Math.sqrt(2.6e6 / area)) * quality;
+    const area = W * H, dpr = Math.min(devicePixelRatio || 1, 2);
+    S = Math.max(.8, Math.min(dpr, Math.sqrt(5.2e6 / area)) * quality);
     canvas.width = Math.round(W * S); canvas.height = Math.round(H * S);
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    back.width = Math.round(W * SB); back.height = Math.round(H * SB); // lo sfondo è sfumato: gli basta metà risoluzione
+    for (const c of [canvas, back]) { c.style.width = W + 'px'; c.style.height = H + 'px'; }
+    gl.viewport(0, 0, canvas.width, canvas.height); bg.viewport(0, 0, back.width, back.height);
   }
   const redraw = () => { resize(); titles.forEach(drawTitle); };
 
@@ -199,20 +207,27 @@ export function createGlass(canvas, reduced) {
     if (lost) return;
     const dt = Math.min((ms - last) / 1000 || .016, .05); last = ms;
     const sy = scrollY, time = reduced ? 8 : ms / 1000;
-    canvas.style.transform = `translate3d(0,${sy - OVER}px,0)`;
+    canvas.style.transform = back.style.transform = `translate3d(0,${sy - OVER}px,0)`;
 
     // qualità adattiva
-    if (!reduced && document.visibilityState === 'visible') { if (dt > .024) slow++; if (++frames > 70) { if (slow > 38 && quality > .5) { quality *= .8; resize(); } slow = frames = 0; } }
+    if (!reduced && document.visibilityState === 'visible') { if (dt > .024) slow++; if (++frames > 70 || slow > 24) { if (slow > frames * .55 && quality > .45) { quality *= .8; resize(); } slow = frames = 0; } }
 
     // palette: due sezioni al massimo, con confine liquido
     let i = secs.findIndex(s => s.el.getBoundingClientRect().bottom > innerHeight * .02); if (i < 0) i = secs.length - 1;
     const n = Math.min(i + 1, secs.length - 1), edge = secs[i].el.getBoundingClientRect().bottom;
-    gl.uniform3fv(u.uA, secs[i].pal); gl.uniform3fv(u.uB, secs[n].pal); gl.uniform1f(u.uEdge, (n === i ? 1e5 : edge + innerHeight * .05) + OVER);
+    for (const [g, v] of [[gl, u], [bg, ub]]) { g.uniform3fv(v.uA, secs[i].pal); g.uniform3fv(v.uB, secs[n].pal); g.uniform1f(v.uEdge, (n === i ? 1e5 : edge + innerHeight * .05) + OVER); }
 
     // titoli: i due più vicini allo schermo
     const near = titles.map(t => ({ t, r: t.el.getBoundingClientRect() })).sort((a, b) => Math.abs(a.r.top + a.r.height / 2 - innerHeight / 2) - Math.abs(b.r.top + b.r.height / 2 - innerHeight / 2)).slice(0, 2);
-    const amp = near.map(({ r }) => reduced ? 0 : Math.min(1, Math.max(0, (r.top + r.height * .4 - innerHeight * .62) / (innerHeight * .36))));
-    near.forEach(({ t, r }, k) => {
+    // entrando il titolo sale e prende corpo; la copia dentro il vetro segue lo stesso movimento
+    const amp = near.map(({ t, r }) => {
+      const a = reduced ? 0 : Math.min(1, Math.max(0, (r.top - t.shift + r.height * .3 - innerHeight * .74) / (innerHeight * .26)));
+      const sh = a * a * r.height * .5;
+      if (sh !== t.shift || a !== t.a) { t.el.style.transform = sh ? `translateY(${sh}px)` : ''; t.el.style.opacity = 1 - a; }
+      t.shift = sh; t.a = a; return a;
+    });
+    near.forEach(({ t }, k) => {
+      const r = t.el.getBoundingClientRect();
       gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, t.tex);
       gl.uniform4f(k ? u.uR1 : u.uR0, r.left - t.pad, r.top - t.pad + OVER, r.width + t.pad * 2, r.height + t.pad * 2);
     });
@@ -235,7 +250,7 @@ export function createGlass(canvas, reduced) {
     if (inHero) {
       const h = titles[0].el.getBoundingClientRect(), f = Math.sin(time * .42), g = Math.cos(time * .31);
       if (innerWidth <= 720) tg.push({ x: W * (.64 + .07 * f), y: h.bottom + W * (.2 + .05 * g), r: W * .23 });
-      else tg.push({ x: h.left + h.width * (.84 + .045 * f), y: h.top + h.height * (.27 + .05 * g), r: Math.min(base * .175, h.height * .34) });
+      else tg.push({ x: h.left + h.width * (.9 + .035 * f), y: h.top + h.height * (.27 + .05 * g), r: Math.min(base * .175, h.height * .34) });
       tg.push({ x: h.left + h.width * (.36 - .12 * g), y: h.top + h.height * (.56 + .1 * f), r: base * .06 });
     } else {
       const b = target(sy), isRest = b.el.hasAttribute('data-rest');
@@ -256,10 +271,9 @@ export function createGlass(canvas, reduced) {
     const lx = mouse.on ? mouse.x : W * (.5 + .4 * Math.sin(time * .2)), ly = mouse.on ? mouse.y : innerHeight * .08;
     light.x += (lx - light.x) * .08; light.y += (ly - light.y) * .08;
     gl.uniform2f(u.uLight, light.x, light.y + OVER - 60);
-    gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uS, S); gl.uniform1f(u.uT, time % 1000);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (const [g, v, s] of [[bg, ub, SB], [gl, u, S]]) { g.uniform2f(v.uRes, W, H); g.uniform1f(v.uS, s); g.uniform1f(v.uT, time % 1000); g.drawArrays(g.TRIANGLES, 0, 3); }
   }
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; document.documentElement.classList.remove('gl'); });
+  for (const c of [canvas, back]) c.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; document.documentElement.classList.remove('gl'); });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; } }, { passive: true });
   document.addEventListener('pointerleave', () => { mouse.on = false; });
 

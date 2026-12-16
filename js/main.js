@@ -1,8 +1,8 @@
-import { createGlass } from './glass.js';
-import { decima } from './decima.js';
-import { closet } from './closet.js';
-import { powerb } from './powerb.js';
-import { roadtrip } from './roadtrip.js';
+import { createGlass } from './glass.js?v=2';
+import { decima } from './decima.js?v=2';
+import { closet } from './closet.js?v=2';
+import { powerb } from './powerb.js?v=2';
+import { roadtrip } from './roadtrip.js?v=2';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -10,7 +10,7 @@ let glass = null;
 
 async function start() {
   try { await Promise.all(['640 100px "Mona Wide"', '400 17px "Mona"'].map(f => document.fonts.load(f))); } catch { /* si prosegue con il font di sistema */ }
-  glass = createGlass(document.getElementById('glass'), reduced);
+  glass = createGlass(document.getElementById('glass'), document.getElementById('back'), reduced);
   if (glass) {
     root.classList.add('gl');
     glass.redraw();
@@ -73,5 +73,17 @@ copy.addEventListener('click', async () => {
   catch { getSelection().selectAllChildren(document.querySelector('.mail')); copy.textContent = 'Selezionata'; }
   setTimeout(() => { copy.textContent = "Copia l'email"; }, 1800);
 });
+
+// Visore: schermate ingrandite e app vere in una cornice
+const viewer = document.getElementById('viewer'), inner = viewer.querySelector('.viewer-in');
+document.addEventListener('click', e => {
+  const zoom = e.target.closest('[data-zoom]'), live = e.target.closest('[data-live]');
+  if (zoom) { const i = zoom.querySelector('img'), big = new Image(i.width, i.height); big.src = i.src; big.alt = i.alt; inner.replaceChildren(big); viewer.ariaLabel = 'Schermata ingrandita'; }
+  else if (live) { const f = document.createElement('iframe'); f.src = live.dataset.live; f.title = live.dataset.name; f.allow = 'camera; geolocation; clipboard-write'; inner.replaceChildren(f); viewer.ariaLabel = live.dataset.name; }
+  else return;
+  viewer.showModal();
+});
+viewer.addEventListener('click', e => { if (!e.target.closest('.viewer-in')) viewer.close(); });
+viewer.addEventListener('close', () => inner.replaceChildren());
 
 start();
