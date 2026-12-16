@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marco Gallucci · Software da toccare</title>
+<meta name="description" content="Portfolio di Marco Gallucci, consulente applicativo e sviluppatore software. Quattro progetti da provare: Decima, My Daily Closet, PowerB Custom Studio, RoadTrip Planner.">
+<meta name="theme-color" content="#e4e7eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marco Gallucci · Software da toccare">
+<meta property="og:description" content="Quattro progetti, quattro demo da provare direttamente nella pagina.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#decima">Vai ai progetti</a>
+
+<nav class="nav" aria-label="Sezioni">
+  <span class="nav-pill" aria-hidden="true"></span>
+  <a href="#decima">Decima</a>
+  <a href="#closet">Closet</a>
+  <a href="#powerb">PowerB</a>
+  <a href="#roadtrip">RoadTrip</a>
+  <a href="#contatti">Contatti</a>
+</nav>
+
+<main id="main">
+  <canvas id="glass" aria-hidden="true"></canvas>
+
+  <!-- ───────── Apertura ───────── -->
+  <section class="sec hero" id="inizio" data-pal="pearl">
+    <h1 class="title hero-title" data-title><span class="line">Marco</span> <span class="line">Gallucci</span></h1>
+    <div class="hero-foot">
+      <p class="lead">Progetto e sviluppo software: gestionali per le aziende, app per le persone. Qui ci sono quattro progetti, e si provano con le mani.</p>
+      <a class="btn" href="#decima">Tocca il primo</a>
+    </div>
+  </section>
+
+  <!-- ───────── Decima ───────── -->
+  <section class="sec dark" id="decima" data-pal="ember">
+    <h2 class="title" data-title><span class="line">Decima</span></h2>
+    <div class="stage stage-decima">
+      <div class="panel card" data-panel data-radius="30" data-tint="ember">
+        <div class="card-in">
+          <div class="card-top"><span class="card-logo" aria-hidden="true">BC</span><span>Bar Centrale</span><span class="card-kind">Caffè</span></div>
+          <p class="card-name" id="cardName">Il decimo caffè è offerto</p>
+          <div class="stamps" id="stamps" aria-hidden="true"></div>
+          <div class="card-low">
+            <div><span class="card-count" id="cardCount">6 di 10</span><span class="card-code" id="cardCode">5282 2609</span></div>
+            <div class="code" aria-hidden="true"><div class="code-cells" id="codeCells"></div><div class="code-life"><i id="codeLife"></i></div></div>
+          </div>
+        </div>
+        <div class="push" id="push" aria-hidden="true"><b>Bar Centrale</b><span></span></div>
+      </div>
+      <div class="stage-act">
+        <button class="btn btn-solid" id="stampBtn">Timbra</button>
+        <p class="hint" id="stampMsg" role="status">Mancano 4 timbri al premio. Mettili tu.</p>
+      </div>
+    </div>
+    <div class="story">
+      <div class="pitch">
+        <p class="claim">La tessera fedeltà che il cliente non può perdere.</p>
+        <p>Bar, barbieri e negozi di quartiere regalano ancora la decima su un cartoncino: si perde, si falsifica e non dice niente a chi lo ha stampato. Decima la porta nel telefono. Il cliente inquadra un QR e la tessera è pronta, senza app e senza registrazione.</p>
+      </div>
+      <ul class="points">
+        <li><h3>Uno screenshot non vale nulla</h3><p>Il codice per la cassa cambia ogni 30 secondi, è firmato tessera per tessera e dopo un timbro è già bruciato.</p></li>
+        <li><h3>Il negozio non paga canoni</h3><p>Gira sull'account Cloudflare del negoziante, nel piano gratuito: un bar da 200 timbri al giorno ne usa circa il 12%.</p></li>
+        <li><h3>I clienti tornano</h3><p>Un avviso a chi manca da 14 giorni, uno prima della scadenza, e i messaggi che il negoziante scrive dal suo pannello.</p></li>
+      </ul>
+      <div class="meta">
+        <p><b>Stato</b> Prototipo completo e online, 126 test automatici. Manca il pass Apple Wallet.</p>
+        <p><b>Fatto con</b> Cloudflare Workers, D1, PWA, Web Push, Google Wallet</p>
+      </div>
+      <span class="rest" data-rest aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- ───────── Closet ───────── -->
+  <section class="sec" id="closet" data-pal="blush">
+    <h2 class="title" data-title aria-label="My Daily Closet"><span class="line">Daily</span> <span class="line">Closet</span></h2>
+    <div class="stage stage-closet" id="closetStage">
+      <div class="panel phone" data-panel data-radius="46" data-tint="blush">
+        <div class="phone-top"><span><small id="closetDay">Oggi</small>Look di oggi</span><span class="weather" id="weather">18° sole</span></div>
+        <div class="board" id="board"></div>
+        <button class="btn btn-solid btn-wide" id="surprise">Sorprendimi</button>
+      </div>
+      <div class="garments" id="garments"></div>
+      <p class="hint" id="closetMsg" role="status">Tocca un capo sparso: si ritaglia e va nel look.</p>
+    </div>
+    <div class="story">
+      <div class="pitch">
+        <p class="claim">«Cosa mi metto?» ha finalmente una risposta.</p>
+        <p>Fotografi un vestito, lo tocchi, e lo Studio lo ritaglia direttamente sul telefono. Da lì componi i look, li metti in calendario con il meteo del giorno e prepari la valigia senza dimenticare le scarpe.</p>
+      </div>
+      <ul class="points">
+        <li><h3>Le foto restano tue</h3><p>Il ritaglio lavora sul dispositivo: SlimSAM sul web, con WebGPU quando c'è. Nessuna foto va su un server per essere elaborata.</p></li>
+        <li><h3>Sincronizza senza account</h3><p>Un codice di 26 caratteri collega i dispositivi. I dati partono già cifrati in AES-256 e il server vede solo blocchi illeggibili.</p></li>
+        <li><h3>Una base di codice, tre piattaforme</h3><p>JavaScript senza framework per il web, Capacitor per iOS e Android, dove il ritaglio passa ad Apple Vision e ML Kit.</p></li>
+      </ul>
+      <div class="meta">
+        <p><b>Stato</b> Online come web app. Versioni per gli store in preparazione.</p>
+        <p><b>Fatto con</b> JavaScript, IndexedDB, WebGPU, Capacitor, Cloudflare Workers</p>
+        <p class="links"><a class="btn" href="https://marcogallucci00-alt.github.io/my-daily-closet/" target="_blank" rel="noopener">Apri l'app</a><a class="btn" href="https://github.com/marcogallucci00-alt/my-daily-closet" target="_blank" rel="noopener">Leggi il codice</a></p>
+      </div>
+      <span class="rest" data-rest aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- ───────── PowerB ───────── -->
+  <section class="sec" id="powerb" data-pal="steel">
+    <h2 class="title" data-title aria-label="PowerB Custom Studio"><span class="line">PowerB</span> <span class="line">Studio</span></h2>
+    <div class="stage stage-powerb">
+      <div class="device-wrap">
+        <div class="panel device" id="device" data-panel data-radius="26" data-tint="steel" data-device="web">
+          <div class="erp" id="erp">
+            <div class="erp-head"><button class="erp-logo" data-sel="#login-logo" data-all=".logo" data-name="Logo">Azienda Demo</button><span class="erp-user">Ordini clienti</span></div>
+            <div class="erp-grid" role="group" aria-label="Griglia di esempio">
+              <button class="erp-row erp-th" data-sel=".wggrid thead tr" data-all=".wggrid thead tr" data-name="Testata griglia"><span>Ordine</span><span>Cliente</span><span>Importo</span></button>
+              <button class="erp-row" data-sel=".wggrid tr:nth-child(1)" data-all=".wggrid tbody tr" data-name="Riga"><span>1042</span><span>Officine Rossi</span><span>2.480,00</span></button>
+              <button class="erp-row" data-sel=".wggrid tr:nth-child(2)" data-all=".wggrid tbody tr" data-name="Riga"><span>1043</span><span>Tessuti Lago</span><span>915,50</span></button>
+              <button class="erp-row" data-sel=".wggrid tr:nth-child(3)" data-all=".wggrid tbody tr" data-name="Riga"><span>1044</span><span>Vetreria Nord</span><span>7.320,00</span></button>
+              <button class="erp-row" data-sel=".wggrid tr:nth-child(4)" data-all=".wggrid tbody tr" data-name="Riga"><span>1045</span><span>Molino Bianchi</span><span>1.164,20</span></button>
+            </div>
+            <div class="erp-keys">
+              <button class="erp-key" data-sel='.fkeysButton[title="F3 Fine"]' data-all=".fkeysButton" data-name="Tasto">F3 Fine</button>
+              <button class="erp-key" data-sel='.fkeysButton[title="F6 Nuovo"]' data-all=".fkeysButton" data-name="Tasto">F6 Nuovo</button>
+              <button class="erp-key" data-sel='.fkeysButton[title="F12 Annulla"]' data-all=".fkeysButton" data-name="Tasto">F12 Annulla</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="inspector">
+        <p class="insp-name"><span id="inspName">Tasto</span><code id="inspSel"></code></p>
+        <fieldset class="seg" id="scope"><legend>Applica a</legend>
+          <label><input type="radio" name="scope" value="one" checked><span>Solo questo</span></label>
+          <label><input type="radio" name="scope" value="all"><span>Tutti uguali</span></label></fieldset>
+        <div class="field"><span id="colLab">Colore</span><div class="swatches" id="swatches" role="group" aria-labelledby="colLab"></div></div>
+        <label class="field"><span>Angoli</span><input type="range" id="radius" min="0" max="22" value="8"></label>
+        <fieldset class="seg" id="devices"><legend>Dispositivo</legend>
+          <label><input type="radio" name="dev" value="web" checked><span>Web</span></label>
+          <label><input type="radio" name="dev" value="tab"><span>Tablet</span></label>
+          <label><input type="radio" name="dev" value="pda"><span>PDA</span></label></fieldset>
+        <div class="out"><p id="outFile">custom_R10.css</p><pre id="out" tabindex="0" aria-label="CSS generato"></pre></div>
+      </div>
+    </div>
+    <div class="story">
+      <div class="pitch">
+        <p class="claim">Un ERP su misura del cliente, senza scrivere una riga di CSS.</p>
+        <p>Personalizzare PowerB significava modificare a mano fogli di stile e script. Con lo Studio clicchi un elemento nell'anteprima, lo cambi, controlli cosa è stato scritto e scarichi la cartella pronta da installare.</p>
+      </div>
+      <ul class="points">
+        <li><h3>Clicchi, non cerchi</h3><p>Il selettore lo calcola lo strumento: solo quell'elemento, tutti quelli uguali, oppure un'intera colonna.</p></li>
+        <li><h3>130 impostazioni spiegate</h3><p>Ognuna dice cosa cambia, quando usarla e a cosa stare attenti. Una guida in undici passi porta dal logo alla consegna.</p></li>
+        <li><h3>Scrive solo le differenze</h3><p>Tocca solo il valore che cambi e lascia intatti commenti e codice del cliente. Per ogni dispositivo salva soltanto ciò che è diverso.</p></li>
+      </ul>
+      <div class="meta">
+        <p><b>Stato</b> Strumento interno per chi installa PowerB R10. Il codice è privato.</p>
+        <p><b>Fatto con</b> JavaScript, CSS, Python per la build. Un solo file HTML, nessun server.</p>
+      </div>
+      <span class="rest" data-rest aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- ───────── Roadtrip ───────── -->
+  <section class="sec dark" id="roadtrip" data-pal="night">
+    <h2 class="title" data-title aria-label="RoadTrip Planner"><span class="line">RoadTrip</span></h2>
+    <div class="stage stage-road">
+      <div class="panel map" id="map" data-panel data-radius="34" data-tint="night">
+        <canvas id="contours" aria-hidden="true"></canvas>
+        <svg id="route" aria-hidden="true"></svg>
+        <div id="pins"></div>
+      </div>
+      <div class="dash">
+        <dl class="totals">
+          <div><dt>Distanza</dt><dd><span id="tKm"></span> km</dd></div>
+          <div><dt>Guida</dt><dd id="tTime"></dd></div>
+          <div><dt id="tFuelLab">Benzina</dt><dd><span id="tCost"></span> €</dd></div>
+          <div><dt>A testa, in 2</dt><dd><span id="tEach"></span> €</dd></div>
+        </dl>
+        <fieldset class="seg" id="fuel"><legend>Alimentazione</legend>
+          <label><input type="radio" name="fuel" value="benzina" checked><span>Benzina</span></label>
+          <label><input type="radio" name="fuel" value="diesel"><span>Diesel</span></label>
+          <label><input type="radio" name="fuel" value="gpl"><span>GPL</span></label>
+          <label><input type="radio" name="fuel" value="elettrico"><span>Elettrica</span></label></fieldset>
+        <button class="btn btn-solid" id="optimize">Ottimizza le tappe</button>
+        <p class="hint" id="roadMsg" role="status">Trascina una tappa: tempi e costi si rifanno subito.</p>
+      </div>
+    </div>
+    <div class="story">
+      <div class="pitch">
+        <p class="claim">Il viaggio in auto, senza il foglio di calcolo.</p>
+        <p>Metti le tappe giorno per giorno, le vedi su mappa e sai subito quanto guidi e quanto spendi con la tua auto. Poi lo installi sul telefono e funziona anche dove non c'è campo.</p>
+      </div>
+      <ul class="points">
+        <li><h3>Se un servizio cade, il viaggio no</h3><p>Il percorso passa da OpenRouteService a OSRM, e infine a una stima in linea d'aria. L'app ti dice sempre quale stai guardando.</p></li>
+        <li><h3>I conti sulla tua auto</h3><p>Circa 140 modelli con i consumi già pronti, pedaggi separati dal carburante e la quota di ogni passeggero.</p></li>
+        <li><h3>Niente account</h3><p>Viaggi, tappe e veicoli restano sul dispositivo e si salvano a ogni modifica. Li esporti quando vuoi.</p></li>
+      </ul>
+      <div class="meta">
+        <p><b>Stato</b> Online e installabile come app.</p>
+        <p><b>Fatto con</b> Svelte 5, Vite, Leaflet, IndexedDB, Workbox</p>
+        <p class="links"><a class="btn" href="https://marcogallucci00-alt.github.io/Roadtrip-planner/" target="_blank" rel="noopener">Apri l'app</a><a class="btn" href="https://github.com/marcogallucci00-alt/Roadtrip-planner" target="_blank" rel="noopener">Leggi il codice</a></p>
+      </div>
+      <span class="rest" data-rest aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- ───────── Contatti ───────── -->
+  <section class="sec end" id="contatti" data-pal="pearl">
+    <h2 class="title" data-title><span class="line">Parliamone</span></h2>
+    <div class="end-grid">
+      <div class="bio">
+        <p class="claim">Sto tra chi usa il software e chi lo scrive.</p>
+        <p>Dal 2022 sono consulente applicativo e sviluppatore in Sisthema, gruppo Var Group, a Milano. Porto gli ERP dentro aziende di settori diversi, ho riprogettato interfacce di gestione e negli ultimi due anni ho seguito la rete di rivenditori in Spagna, tra progetti e formazione.</p>
+        <p>Scrivo in RPG, SQL, JavaScript, Java e PHP. Disegno in Figma. Parlo italiano, inglese e spagnolo.</p>
+      </div>
+      <div class="panel contact" data-panel data-radius="34" data-tint="pearl">
+        <p>Scrivimi due righe su cosa ti serve.</p>
+        <a class="mail" href="mailto:marco.gallucci.00@gmail.com">marco.gallucci.00<wbr>@gmail.com</a>
+        <p class="links"><button class="btn btn-solid" id="copy">Copia l'email</button><a class="btn" href="https://github.com/marcogallucci00-alt" target="_blank" rel="me noopener">GitHub</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
